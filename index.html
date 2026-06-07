@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة التميز التفاعلية – رواية الصقر</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep:#0a2d6e; --blue-mid:#1a4fa8; --blue-light:#2563eb;
+  --gold:#c9a227; --gold-light:#f5d77a; --gold-dark:#8b6f1a;
+  --red:#c0392b; --green:#166534; --purple:#4a235a;
+  --bg:#f0f4ff; --white:#fff;
+  --r:12px; --shadow:0 4px 24px rgba(10,45,110,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);min-height:100vh;direction:rtl;}
+
+/* ═══ TRIPLE BORDER FRAME ═══ */
+.frame-outer{border:6px solid var(--blue-deep);min-height:100vh;padding:4px;}
+.frame-gold{border:6px solid var(--gold);min-height:calc(100vh - 16px);padding:4px;}
+.frame-inner{border:4px solid var(--blue-mid);min-height:calc(100vh - 32px);padding:0;}
+.frame-outer,.frame-gold,.frame-inner{pointer-events:auto;}
+
+/* ═══ HEADER ═══ */
+header{
+  background:linear-gradient(135deg,var(--blue-deep) 0%,#1e3a8a 50%,var(--blue-mid) 100%);
+  padding:16px 24px 12px; position:relative; overflow:hidden;
+  z-index:10;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.header-top{display:flex;justify-content:space-between;align-items:center;position:relative;}
+.header-school{font-family:'Scheherazade New',serif;color:var(--gold-light);font-size:clamp(13px,2vw,18px);font-weight:700;letter-spacing:.5px;}
+.header-titles{text-align:center;margin:10px 0 6px;}
+.title-platform{font-family:'Amiri',serif;font-size:clamp(22px,5vw,40px);color:var(--gold-light);font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5),0 0 30px rgba(201,162,39,.3);letter-spacing:1px;}
+.title-sub{color:#cbd5e1;font-size:clamp(12px,2vw,16px);margin:4px 0;font-weight:300;}
+.title-novel{font-family:'Amiri',serif;font-size:clamp(28px,6vw,52px);color:var(--gold);font-weight:700;text-shadow:0 0 20px rgba(201,162,39,.6),2px 2px 0 rgba(0,0,0,.3);line-height:1;}
+.teacher-line{color:var(--red);font-size:clamp(14px,2.5vw,20px);font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.4);margin-top:6px;}
+
+/* Input fields */
+.input-row{display:flex;gap:10px;margin-top:10px;justify-content:center;flex-wrap:wrap;}
+.input-field{background:rgba(255,255,255,.12);border:1.5px solid rgba(201,162,39,.4);border-radius:8px;padding:7px 14px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px;min-width:180px;flex:1;max-width:260px;}
+.input-field::placeholder{color:rgba(255,255,255,.5);}
+.input-field:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.18);}
+
+/* Leadership line */
+.leadership{display:flex;justify-content:center;gap:clamp(16px,4vw,60px);margin-top:10px;flex-wrap:wrap;}
+.leader-item{font-family:'Scheherazade New',serif;color:var(--gold-light);font-size:clamp(12px,1.8vw,16px);font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.4);}
+
+/* ═══ PAGES ═══ */
+.page{display:none;padding:20px;max-width:1100px;margin:0 auto;}
+.page.active{display:block;}
+
+/* Page header bar (all pages except cover) */
+.page-topbar{background:linear-gradient(90deg,var(--blue-deep),var(--blue-mid));color:var(--gold-light);text-align:center;padding:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:16px;letter-spacing:.5px;border-bottom:2px solid var(--gold);}
+
+/* ═══ LEVELS GRID ═══ */
+.levels-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px;}
+.level-card{
+  border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;
+  position:relative;transition:transform .2s,box-shadow .2s;border:2px solid transparent;
+  box-shadow:var(--shadow);
+}
+.level-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.2);}
+.level-card.locked{opacity:.6;cursor:not-allowed;}
+.level-card.level-1{background:linear-gradient(145deg,#dbeafe,#bfdbfe);border-color:#2563eb;}
+.level-card.level-2{background:linear-gradient(145deg,#dcfce7,#bbf7d0);border-color:#16a34a;}
+.level-card.level-3{background:linear-gradient(145deg,#fef3c7,#fde68a);border-color:#d97706;}
+.level-card.level-4{background:linear-gradient(145deg,#fce7f3,#fbcfe8);border-color:#db2777;}
+
+.level-icon{font-size:38px;margin-bottom:10px;display:block;}
+.level-name{font-family:'Scheherazade New',serif;font-size:20px;font-weight:700;margin-bottom:4px;}
+.level-desc{font-size:12px;color:#555;margin-bottom:12px;}
+.level-drills{display:flex;gap:8px;justify-content:center;}
+.drill-btn{
+  background:rgba(255,255,255,.7);border:2px solid currentColor;border-radius:8px;
+  padding:6px 14px;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;
+  font-weight:600;transition:all .2s;
+}
+.drill-btn:hover{background:#fff;transform:scale(1.05);}
+.drill-btn.done{background:rgba(22,101,52,.15);border-color:#16a34a;color:#15803d;}
+
+/* Score display – handwritten circle style */
+.score-circles{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:32px;}
+.score-badge{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;
+}
+.score-badge svg{position:absolute;inset:0;width:100%;height:100%;}
+.score-badge .score-text{
+  position:relative;z-index:1;font-size:11px;color:var(--red);font-weight:700;
+  font-family:'Cairo',sans-serif;line-height:1.1;text-align:center;
+}
+
+/* ═══ DASHBOARD ═══ */
+.dashboard-btn{
+  display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));
+  color:#fff;border:none;border-radius:var(--r);padding:12px 24px;font-size:16px;
+  font-family:'Cairo',sans-serif;cursor:pointer;margin:16px auto;box-shadow:var(--shadow);
+  transition:transform .2s;
+}
+.dashboard-btn:hover{transform:scale(1.04);}
+.dashboard-area{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-top:16px;overflow-x:auto;}
+.dash-table{width:100%;border-collapse:collapse;font-size:13px;font-family:'Cairo',sans-serif;}
+.dash-table th{background:var(--blue-deep);color:#fff;padding:10px 8px;text-align:center;}
+.dash-table td{padding:8px;text-align:center;border-bottom:1px solid #e5e7eb;}
+.dash-table tr:nth-child(even) td{background:#f8fafc;}
+
+/* ═══ QUIZ PAGE ═══ */
+.quiz-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+.quiz-meta{font-size:14px;color:#555;}
+.quiz-progress{background:#e5e7eb;border-radius:99px;height:8px;overflow:hidden;flex:1;min-width:120px;}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--blue-mid),var(--gold));border-radius:99px;transition:width .4s;}
+
+.timer-ring{position:relative;width:64px;height:64px;flex-shrink:0;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring .timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--blue-deep);}
+.timer-ring.urgent .timer-text{color:var(--red);}
+.timer-ring circle{fill:none;stroke:#e5e7eb;stroke-width:5;}
+.timer-ring .progress-circle{stroke:var(--blue-mid);stroke-dasharray:163;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear,stroke .3s;}
+.timer-ring.urgent .progress-circle{stroke:var(--red);}
+
+.question-card{background:#fff;border-radius:var(--r);padding:clamp(16px,3vw,28px);box-shadow:var(--shadow);border-right:5px solid var(--blue-mid);}
+.q-criterion{font-size:12px;color:var(--purple);font-weight:600;margin-bottom:8px;padding:3px 10px;background:#f5eef8;display:inline-block;border-radius:6px;}
+.q-number{font-size:12px;color:#888;margin-bottom:6px;}
+.q-text{font-size:clamp(16px,2.5vw,20px);font-weight:600;color:var(--blue-deep);line-height:1.7;margin-bottom:20px;font-family:'Scheherazade New',serif;}
+.q-image{width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:16px;display:none;}
+
+.choices{display:grid;gap:10px;}
+.choice-btn{
+  background:#f8fafc;border:2px solid #e5e7eb;border-radius:10px;
+  padding:12px 16px;text-align:right;font-family:'Cairo',sans-serif;font-size:clamp(14px,2vw,16px);
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;
+}
+.choice-btn:hover{border-color:var(--blue-mid);background:#eff6ff;}
+.choice-btn.selected{border-color:var(--blue-mid);background:#dbeafe;}
+.choice-btn.correct{border-color:#16a34a;background:#dcfce7;color:#15803d;}
+.choice-btn.wrong{border-color:var(--red);background:#fee2e2;color:#b91c1c;}
+.choice-label{width:28px;height:28px;border-radius:50%;background:var(--blue-mid);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.choice-btn.correct .choice-label{background:#16a34a;}
+.choice-btn.wrong .choice-label{background:var(--red);}
+
+.true-false{display:flex;gap:16px;flex-wrap:wrap;}
+.tf-btn{
+  flex:1;min-width:120px;padding:14px;border-radius:10px;border:2px solid #e5e7eb;
+  font-size:18px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;
+  font-family:'Cairo',sans-serif;background:#f8fafc;
+}
+.tf-btn:hover{transform:scale(1.03);}
+.tf-btn.tf-true{border-color:#16a34a;color:#15803d;}
+.tf-btn.tf-false{border-color:var(--red);color:#b91c1c;}
+.tf-btn.selected{opacity:.7;}
+.tf-btn.correct{background:#dcfce7;border-color:#16a34a;}
+.tf-btn.wrong{background:#fee2e2;border-color:var(--red);}
+
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px;}
+.btn{border:none;border-radius:var(--r);padding:10px 22px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary{background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));color:#fff;box-shadow:0 2px 8px rgba(10,45,110,.3);}
+.btn-secondary{background:#f1f5f9;color:#374151;border:2px solid #e5e7eb;}
+.btn-danger{background:linear-gradient(135deg,#b91c1c,var(--red));color:#fff;}
+.btn:hover{transform:scale(1.04);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* ═══ RESULT PAGE ═══ */
+.result-card{background:#fff;border-radius:16px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow);text-align:center;}
+.result-score-big{font-size:clamp(48px,10vw,80px);font-weight:900;font-family:'Amiri',serif;line-height:1;}
+.result-analysis{background:var(--bg);border-radius:var(--r);padding:16px;margin:16px 0;text-align:right;border-right:4px solid var(--blue-mid);}
+.analysis-text{font-size:14px;line-height:1.8;color:#334155;}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-radius:99px;padding:4px 12px;font-size:12px;margin-bottom:8px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:600px){
+  header{padding:12px 12px 8px;}
+  .input-row{gap:6px;}
+  .input-field{min-width:140px;font-size:13px;}
+  .levels-grid{grid-template-columns:1fr 1fr;}
+  .level-card{padding:14px 10px;}
+}
+@media(max-width:380px){
+  .levels-grid{grid-template-columns:1fr;}
+}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.question-card{animation:fadeIn .3s ease;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.timer-ring.urgent{animation:pulse 1s infinite;}
+
+/* Screenshot hint */
+.screenshot-hint{position:fixed;bottom:16px;left:16px;background:rgba(10,45,110,.85);color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;z-index:1000;backdrop-filter:blur(4px);}
+.screenshot-hint:hover{background:rgba(10,45,110,1);}
+</style>
+</head>
+<body>
+
+<div class="frame-outer"><div class="frame-gold"><div class="frame-inner">
+
+<!-- ══════════════════════════════════════
+     COVER PAGE (Header always shown)
+═══════════════════════════════════════ -->
+<header id="main-header">
+  <div class="header-top">
+    <div class="header-school">مدرسة حمزة بن عبدالمطلب ح3</div>
+    <div class="header-school">قطاع 2 نطاق 4</div>
+  </div>
+  <div class="header-titles">
+    <div class="title-platform">منصة التميز التفاعلية</div>
+    <div class="title-sub">أنشطة تفاعلية على رواية</div>
+    <div class="title-novel">الصقر</div>
+    <div class="teacher-line">إعداد المعلم: عبدالحليم فرج</div>
+  </div>
+  
+  <div class="leadership">
+    <div class="leader-item">مساعد مدير المدرسة: أ/ جمال عبدالموجود</div>
+    <div class="leader-item">مدير المدرسة: أ/ خالد السعيدي</div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     MAIN LEVELS PAGE
+═══════════════════════════════════════ -->
+<div class="page active" id="page-levels">
+  <div class="page-topbar">منصة التميز التفاعلية</div>
+
+  <!-- بيانات الطالب -->
+  <div style="background:#fff;border-radius:12px;padding:16px 20px;margin:16px 0 0;box-shadow:0 2px 12px rgba(10,45,110,.1);border:2px solid #e0e7ff;">
+    <div style="font-family:'Scheherazade New',serif;font-size:16px;font-weight:700;color:#1a4fa8;margin-bottom:10px;text-align:center;">📝 أدخل بياناتك للبدء</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <input id="student-name" type="text" placeholder="اسم الطالب"
+        style="flex:1;min-width:180px;max-width:280px;padding:10px 14px;border:2px solid #c7d2fe;border-radius:8px;font-family:'Cairo',sans-serif;font-size:15px;color:#1e293b;background:#f8faff;"
+        autocomplete="off">
+      <input id="student-school" type="text" placeholder="المدرسة والشعبة"
+        style="flex:1;min-width:180px;max-width:280px;padding:10px 14px;border:2px solid #c7d2fe;border-radius:8px;font-family:'Cairo',sans-serif;font-size:15px;color:#1e293b;background:#f8faff;"
+        autocomplete="off">
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:16px 0 8px;">
+    <button class="dashboard-btn" onclick="showPage('page-dashboard')">
+      📊 لوحة التحليل البياني
+    </button>
+  </div>
+
+  <div class="levels-grid">
+
+    <!-- Level 1: مبتدئ -->
+    <div class="level-card level-1" id="card-1">
+      <span class="level-icon">🌱</span>
+      <div class="level-name" style="color:#1e40af">مبتدئ</div>
+      <div class="level-desc">فهم مباشر</div>
+      <div class="score-circles" id="scores-1-1"></div>
+      <div class="level-drills">
+        <button class="drill-btn" style="color:#1e40af" onclick="startDrill(1,1)">تدريب ١</button>
+        <button class="drill-btn" style="color:#1e40af" id="drill-btn-1-2" onclick="startDrill(1,2)" disabled>تدريب ٢</button>
+      </div>
+      <div class="score-circles" id="scores-1-2" style="margin-top:6px;"></div>
+    </div>
+
+    <!-- Level 2: متطور -->
+    <div class="level-card level-2 locked" id="card-2">
+      <span class="level-icon">🔥</span>
+      <div class="level-name" style="color:#15803d">متطور</div>
+      <div class="level-desc">تحليل ودوافع</div>
+      <div class="level-drills">
+        <button class="drill-btn" style="color:#15803d" id="drill-btn-2-1" onclick="startDrill(2,1)" disabled>تدريب ١</button>
+        <button class="drill-btn" style="color:#15803d" id="drill-btn-2-2" onclick="startDrill(2,2)" disabled>تدريب ٢</button>
+      </div>
+      <div class="score-circles" id="scores-2-1" style="margin-top:6px;"></div>
+      <div class="score-circles" id="scores-2-2"></div>
+    </div>
+
+    <!-- Level 3: متميز -->
+    <div class="level-card level-3 locked" id="card-3">
+      <span class="level-icon">⭐</span>
+      <div class="level-name" style="color:#92400e">متميز</div>
+      <div class="level-desc">مهارات تفكير عليا ونقد</div>
+      <div class="level-drills">
+        <button class="drill-btn" style="color:#92400e" id="drill-btn-3-1" onclick="startDrill(3,1)" disabled>تدريب ١</button>
+        <button class="drill-btn" style="color:#92400e" id="drill-btn-3-2" onclick="startDrill(3,2)" disabled>تدريب ٢</button>
+      </div>
+      <div class="score-circles" id="scores-3-1" style="margin-top:6px;"></div>
+      <div class="score-circles" id="scores-3-2"></div>
+    </div>
+
+    <!-- Level 4: أصحاب همم (always open) -->
+    <div class="level-card level-4" id="card-4">
+      <span class="level-icon">🕊️</span>
+      <div class="level-name" style="color:#9d174d">أصحاب همم</div>
+      <div class="level-desc">تبسيط وتمكين</div>
+      <div class="level-drills">
+        <button class="drill-btn" style="color:#9d174d" onclick="startDrill(4,1)">تدريب ١</button>
+        <button class="drill-btn" style="color:#9d174d" id="drill-btn-4-2" onclick="startDrill(4,2)" disabled>تدريب ٢</button>
+      </div>
+      <div class="score-circles" id="scores-4-1" style="margin-top:6px;"></div>
+      <div class="score-circles" id="scores-4-2"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     QUIZ PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-quiz">
+  <div class="page-topbar">منصة التميز التفاعلية</div>
+  <div class="quiz-header">
+    <div class="quiz-meta" id="quiz-meta"></div>
+    <div style="display:flex;align-items:center;gap:12px;flex:1;max-width:400px;">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="progress-bar"></div></div>
+      <div class="timer-ring" id="timer-ring">
+        <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><circle class="progress-circle" id="timer-circle" cx="28" cy="28" r="26"/></svg>
+        <div class="timer-text" id="timer-text">30</div>
+      </div>
+    </div>
+    <button class="btn btn-danger" onclick="exitQuiz()">خروج</button>
+  </div>
+  <div id="question-area"></div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="prevQuestion()" id="btn-prev">السابق</button>
+    <span id="q-counter" style="font-size:14px;color:#888;"></span>
+    <button class="btn btn-primary" onclick="nextQuestion()" id="btn-next">التالي</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     RESULT PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-result">
+  <div class="page-topbar">منصة التميز التفاعلية</div>
+  <div class="result-card">
+    <div style="font-size:20px;font-weight:700;color:var(--blue-deep);margin-bottom:8px;" id="result-title"></div>
+    <div class="result-score-big" id="result-score"></div>
+    <div style="color:#888;font-size:15px;margin-bottom:16px;">من 10</div>
+    <div class="result-analysis" id="result-analysis"></div>
+    <div class="ai-badge">✨ تحليل الذكاء الاصطناعي – Gemini</div>
+    <div class="analysis-text" id="ai-analysis" style="text-align:right;padding:10px;"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+      <button class="btn btn-primary" onclick="retryDrill()">🔄 إعادة المحاولة</button>
+      <button class="btn btn-secondary" onclick="showPage('page-levels')">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DASHBOARD PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="page-topbar">منصة التميز التفاعلية</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+    <h2 style="font-family:'Scheherazade New',serif;color:var(--blue-deep);font-size:22px;">📊 لوحة التحليل البياني</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="exportCSV()" title="تصدير كـ Excel/CSV">📥 تصدير Excel</button>
+      <button class="btn btn-danger" onclick="clearAllData()" title="حذف كل البيانات">🗑️ حذف الكل</button>
+      <button class="btn btn-secondary" onclick="showPage('page-levels')">← عودة</button>
+    </div>
+  </div>
+  <!-- SHEETS_URL مُضبوط في كود JavaScript أعلاه -->
+  <div class="dashboard-area">
+    <table class="dash-table" id="dash-table">
+      <thead><tr>
+        <th>الاسم</th><th>المدرسة</th><th>المستوى</th><th>التدريب</th>
+        <th>الدرجة</th><th>الوقت</th><th>التاريخ</th><th>الأداء</th>
+      </tr></thead>
+      <tbody id="dash-body"></tbody>
+    </table>
+    <div id="no-data" style="text-align:center;color:#888;padding:40px;display:none;">لا توجد بيانات بعد</div>
+  </div>
+</div>
+
+</div></div></div><!-- end triple frame -->
+
+<div class="screenshot-hint" onclick="takeScreenshot()">📸 التقاط صورة</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// QUESTION BANK – 80 questions, 4 levels × 2 drills × 10 Qs
+// ════════════════════════════════════════════════════════════
+const QUESTIONS = {
+
+// ─── LEVEL 1: مبتدئ (فهم مباشر) ─────────────────────────
+"1-1": [
+  {type:"mc",criterion:"فهم عام",q:"من هو الراوي الرئيسي في رواية الصقر؟",
+   choices:["شخبوط بن سلطان","زايد بن سلطان آل نهيان","فريد تيسيغر","مبارك بن لندن"],correct:1},
+  {type:"tf",criterion:"فهم مباشر",q:"يبدأ الفصل الأول من رواية الصقر في أكتوبر 2004 في مدينة العين.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما معنى كلمة «الجوهري» في جملة «ذاكرة الإنسان لا تحتفظ إلا بالجوهري»؟",
+   choices:["الثمين الأساسي المهم","المصنوع من الجواهر","الخاص بالبحر","الزائد غير الضروري"],correct:0},
+  {type:"mc",criterion:"فهم عام",q:"كم عمر زايد تقريباً في بداية الرواية (2004)؟",
+   choices:["ستون عاماً","ستة وثمانون عاماً","سبعون عاماً","خمسة وسبعون عاماً"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"ما القبيلة التي ينتمي إليها زايد؟",
+   choices:["قبيلة الدواسر","قبيلة بني ياس","قبيلة قريش","قبيلة عنزة"],correct:1},
+  {type:"mc",criterion:"دلالة جملة",q:"ما دلالة قول الراوي «الناس تحيا وتموت. ها أنذا وحياتي تؤذن بالأفول»؟",
+   choices:["فرحه بالحياة","إحساسه باقتراب النهاية وتأمله للذكريات","غضبه من الواقع","رغبته في السفر"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"أين وُلد زايد ونشأ؟",
+   choices:["في لندن","في دبي","في الصحراء وواحة العين","في مسقط"],correct:2},
+  {type:"mc",criterion:"فهم عام",q:"ما الذي كان يوحّد قبائل المنطقة في القصة؟",
+   choices:["الثروة والمال","التاريخ المشترك ووحدة الدم","الفن والشعر فقط","الدين فقط"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"ما هواية زايد المفضلة التي يعشقها في الصحراء؟",
+   choices:["الصيد بالصقر","القراءة","السباحة","ركوب الخيل فقط"],correct:0},
+  {type:"mc",criterion:"فهم عام",q:"ما اسم والدة زايد في الرواية؟",
+   choices:["فاطمة","مريم","سلامة","نورة"],correct:2},
+],
+
+"1-2": [
+  {type:"mc",criterion:"فهم عام",q:"إلى أي مكان انتقل الراوي في بداية القصة وهو في السادسة والثمانين؟",
+   choices:["إلى باريس","إلى العين","إلى لندن","إلى الرياض"],correct:1},
+  {type:"tf",criterion:"فهم مباشر",q:"كان البرتغاليون أول من وصل إلى منطقة الخليج في القرن الخامس عشر.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما معنى «الأفلاج» في الرواية؟",
+   choices:["أنواع النخيل","قنوات لجر المياه تحت الأرض","فصائل من الجيش","قوافل التجار"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"لماذا ذهب زايد مع شخبوط إلى إنجلترا في الفصل السابع؟",
+   choices:["للسياحة","لمعالجة شخبوط وحضور مؤتمر حول الخلاف الحدودي","للدراسة","لزيارة الملكة"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"ما الذي أدهش زايد في مستشفى سان توماس في لندن؟",
+   choices:["ضخامة المبنى","نوعية العلاجات المتقدمة وقِدم المستشفى","رخص الأسعار","كثرة الأطباء العرب"],correct:1},
+  {type:"mc",criterion:"دلالة جملة",q:"ما دلالة قول زايد «أُفضِّل أن أعيش حياة متواضعة في بلدي على أن أكون صاحب ملايين وحدي»؟",
+   choices:["كراهيته للمال","حبه لوطنه وإيثاره مصلحة الجماعة على الفرد","خوفه من الثروة","ضعف طموحه"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"كم عدد غرف قصر باكنغهام التي ذكرها الدليل في الرواية؟",
+   choices:["500 غرفة","775 غرفة","900 غرفة","650 غرفة"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"من هي الملكة التي كانت تحكم بريطانيا في عام 1955 كما ذكرت الرواية؟",
+   choices:["الملكة فيكتوريا","الملكة مري","الملكة إليزابيث الثانية","الملكة آن"],correct:2},
+  {type:"mc",criterion:"فهم عام",q:"ما موقف زايد من دور المرأة الذي يبديه في الفصل السابع؟",
+   choices:["يرى أن دورها البيت فقط","يؤمن بحق المرأة في التعلم وتنمية شخصيتها","لا رأي له","يرفض عملها"],correct:1},
+  {type:"mc",criterion:"فهم عام",q:"كيف وصف زايد زوجته فاطمة في الرواية؟",
+   choices:["صديقة وحسب","الرفيقة والذخر والسند والملهمة","المعلمة والموجهة","القائدة والحاكمة"],correct:1},
+],
+
+// ─── LEVEL 2: متطور (تحليل ودوافع) ──────────────────────
+"2-1": [
+  {type:"mc",criterion:"تحليل شخصية",q:"ما الدافع الرئيسي الذي جعل زايد يُوزِّع الهدايا على العائلات المحتاجة؟",
+   choices:["الرغبة في الشهرة","إيمانه بأن العطاء وسيلة للانتماء إلى الذات","خوفه من الانتقاد","طلب المقابل"],correct:1},
+  {type:"tf",criterion:"تحليل",q:"يصف الكاتب الصحراء بأنها بيئة مهولة لا يستطيع مواجهتها إلا الأبطال، مما يعكس قسوة الحياة البدوية.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما معنى «يتقلص» في سياق «تقاليد البداوة سوف تتقلص»؟",
+   choices:["تنمو وتتوسع","تتراجع وتنكمش","تتجمل وتزدهر","تتحول وتتغير شكلاً فقط"],correct:1},
+  {type:"mc",criterion:"تحليل أحداث",q:"لماذا استقل إخوان زايد سيارات الدفع الرباعي للذهاب إلى الصحراء بدلاً من الإبل؟",
+   choices:["لأن الإبل نفدت","لأنهم حافظوا على الأصالة مع قبول وسائل العصر","لأن السيارة أرخص","لأنهم خافوا الصحراء"],correct:1},
+  {type:"mc",criterion:"تحليل دوافع",q:"ما الدافع الحقيقي لزايد وراء اهتمامه الشديد بمشروع الأفلاج وجر الماء؟",
+   choices:["الربح المادي","توفير الماء لشعبه وتحسين حياتهم في الصحراء","إثبات قدرته أمام البريطانيين","التنافس مع جيرانه"],correct:1},
+  {type:"mc",criterion:"دلالة جملة",q:"ما الدلالة الرمزية لـ«الصقر» في عنوان الرواية؟",
+   choices:["الصيد الترفيهي فقط","رمز الحرية والشموخ والانتماء للأصالة الخليجية","مجرد طائر بري","دلالة على الحرب"],correct:1},
+  {type:"mc",criterion:"تحليل شخصية",q:"ما الصفة التي تميّز جدَّ زايد الكبير وفق ما ذكرته الرواية؟",
+   choices:["الجبن والانعزال","الحكمة والنفوذ والتوازن بين الحقوق والواجبات","الثروة المادية الضخمة","التعلم في أوروبا"],correct:1},
+  {type:"mc",criterion:"تحليل أحداث",q:"لماذا كان غوص اللؤلؤ مجهداً ومميتاً في الرواية؟",
+   choices:["لأن البحر ضحل","لكثرة الغوصات وطول الوقت تحت الماء مما أضرّ بأسماع الغواصين"],correct:1,choices:["الماء كان مسموماً","لكثرة الغوصات وطول الوقت تحت الماء مما أضر بالأسماع","البحر بارد جداً","قلة الغذاء فقط"]},
+  {type:"mc",criterion:"تحليل",q:"ما الوظيفة الفنية لأسلوب «تيار الوعي» الذي وظّفه الكاتب في الفصل الأول؟",
+   choices:["ملء الصفحات","الكشف عن عمق الشخصية ودواخلها وذكرياتها","التشويق بالأحداث","إخفاء المعلومات"],correct:1},
+  {type:"mc",criterion:"تحليل",q:"كيف كان جدُّ زايد يُوطِّد سلطته على القبائل المنافسة؟",
+   choices:["بالقوة العسكرية المحضة","بالتوازن الدقيق بين الحقوق والواجبات وتعزيز شخصيته","بالمال وحده","بالزواج من كل القبائل"],correct:1},
+],
+
+"2-2": [
+  {type:"mc",criterion:"تحليل أحداث",q:"ما الحدث الذي أجبر عائلة زايد على أداء قَسَم عدم التقاتل بعد وفاة جده؟",
+   choices:["انتهاء الحرب العالمية","وفاة زايد الكبير وما تبعها من تصدعات عائلية وخلافات"],correct:1,choices:["نزاع على المياه","وفاة زايد الكبير وما تبعها من تصدعات وخلافات","قدوم الإنجليز","انتهاء موسم اللؤلؤ"]},
+  {type:"tf",criterion:"تحليل",q:"كان مبارك بن لندن صديقاً لزايد بسبب قدرته على الإرشاد دون بوصلة في الصحراء.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما معنى «الهيرات» كما وردت في وصف موسم الغوص؟",
+   choices:["أنواع اللؤلؤ النفيسة","أعماق البحر الكبيرة التي يكثر فيها اللؤلؤ","مواسم الصيد","أنواع القوارب"],correct:1},
+  {type:"mc",criterion:"تحليل دوافع",q:"ما السبب الحقيقي الذي جعل فريد تيسيغر يسافر إلى عُمان؟",
+   choices:["البحث عن الذهب","رغبته في معرفة تقاليد البداوة وتوثيقها قبل اندثارها","الهرب من قانون","السياحة"],correct:1},
+  {type:"mc",criterion:"تحليل شخصية",q:"ما الذي يُعبِّر عن موقف زايد من السلاح والعنف في الرواية؟",
+   choices:["يُشجِّع العنف للدفاع عن النفس دائماً","يرفض استخدام العنف ويُقدِّم السلام على النزاع","لا موقف له","يُفضِّل التسليح الكامل"],correct:1},
+  {type:"mc",criterion:"دلالة جملة",q:"ما الدلالة النفسية لعبارة «جاوبه ذِكري فوراً بأوجه النقص في بلادي» عند رؤية قصر باكنغهام؟",
+   choices:["الغيرة من بريطانيا","الإحساس بالمسؤولية تجاه تطوير وطنه","الإحباط والاستسلام","إعجابه بالغرب فقط"],correct:1},
+  {type:"mc",criterion:"تحليل أحداث",q:"كيف تغيّر أسلوب حياة الأخوة عند قدوم النفط وفق ما يُشير إليه السياق؟",
+   choices:["تمسكوا بنمط حياة البداوة بالكامل","جمعوا بين الأصالة والحداثة: ركوب السيارات مع الحفاظ على التقاليد"],correct:1,choices:["تخلوا عن كل شيء","جمعوا بين الأصالة والحداثة بصورة متوازنة","أصبحوا غربيين كلياً","نسوا القبيلة"]},
+  {type:"mc",criterion:"تحليل",q:"ما الغرض الأساسي من زيارة زايد إلى لندن مع شخبوط في الفصل السابع؟",
+   choices:["الترفيه السياحي","إجراء فحوص طبية لشخبوط والبحث في الخلاف الحدودي مع الجيران","حضور حفل ملكي","شراء الأسلحة"],correct:1},
+  {type:"mc",criterion:"تحليل",q:"لماذا قرر الكاتب أن يجعل الراوي يتأمل حياته من قمة الكثيب في العين؟",
+   choices:["للوصف الجغرافي","للتعبير عن الشعور بالامتنان والاعتزاز بالإنجازات قبل الرحيل"],correct:1,choices:["لأنه يحب المناظر الطبيعية","للتعبير عن الامتنان والاعتزاز بالإنجازات قبل الرحيل","لهروبه من المدينة","لممارسة الرياضة"]},
+  {type:"mc",criterion:"تحليل أحداث",q:"ما الذي عبَّر عنه قول زايد «لم أفعل ذلك لمجدي بل لمجد قومي»؟",
+   choices:["تواضعه الشخصي","إيمانه بأن الإنجازات جماعية وليست فردية"],correct:1,choices:["كراهيته للمجد","إيمانه بأن الإنجازات جماعية وليست فردية","ضعف ثقته بنفسه","غيرته من الآخرين"]},
+],
+
+// ─── LEVEL 3: متميز (تفكير عليا ونقد) ───────────────────
+"3-1": [
+  {type:"mc",criterion:"نقد أدبي",q:"ما الأسلوب الروائي الذي وظّفه الكاتب في بناء الفصل الأول من الرواية؟",
+   choices:["السرد الخطي المتتابع","المزج بين السرد الذاتي والاسترجاع والتأمل الفلسفي","الحوار المباشر فقط","الوصف الجغرافي المجرد"],correct:1},
+  {type:"tf",criterion:"تفكير ناقد",q:"يُعدُّ الفصل الأول من الرواية مثالاً على تقنية «تيار الوعي» لأنه ينقل تداعيات الراوي دون ترتيب زمني صارم.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما المعنى الدقيق لـ«السلاسل» في جملة «تموّجات الكثبان والشواطئ الفضية كالسلاسل»؟",
+   choices:["قيود الحديد","الامتداد المتصل المتشابك كالحلقات","وصف السجون","رمز للقهر"],correct:1},
+  {type:"mc",criterion:"نقد وتقييم",q:"كيف وظّف الكاتب ثنائية (الصحراء والبحر) لبناء هوية الشخصية الرئيسة؟",
+   choices:["جعلها عنصرَين متضادَّين يصطرعان","جعلها مصدرَين متكاملَين للهوية والانتماء والصراع من أجل البقاء"],correct:1,choices:["فصلها عن بعض تماماً","جعلها مصدرين متكاملين يشكلان هوية متعددة الأبعاد","تجاهل أحدهما","جعل الصحراء مرفوضة"],correct:1},
+  {type:"mc",criterion:"تفكير ناقد",q:"لو أزلنا أسلوب الاسترجاع من الفصل الأول كيف سيؤثر ذلك على الرواية؟",
+   choices:["لن يتغير شيء","سيُفقَد البعد العاطفي والتاريخي مما يُضعِف تعاطف القارئ مع الشخصية","ستصبح أفضل","ستصبح أقصر فقط"],correct:1},
+  {type:"mc",criterion:"دلالة عميقة",q:"ما الدلالة الفلسفية لمقولة «لا أؤمن إلا بالأمل» التي يُعبِّر عنها زايد؟",
+   choices:["التفاؤل السطحي","رفض اليأس والإيمان بقدرة الإنسان على التغيير","البساطة الفكرية","التدين فقط"],correct:1},
+  {type:"mc",criterion:"نقد أدبي",q:"ما وظيفة الشعر الفصيح المُدرَج في ثنايا الرواية؟",
+   choices:["مجرد زينة لغوية","توثيق الانتماء الثقافي وتعزيز العمق العاطفي للشخصية"],correct:1,choices:["حشو للملء","توثيق الانتماء الثقافي وتعزيز العمق العاطفي","نقد الشخصيات","تعليم القارئ"],correct:1},
+  {type:"mc",criterion:"تفكير ناقد",q:"كيف يُعالج الكاتب التوتر بين الأصالة والحداثة في حياة الشخصيات؟",
+   choices:["يرفض الحداثة كلياً","يُقدِّم التوازن بينهما كضرورة حضارية لا خيانة للموروث"],correct:1,choices:["يُمجِّد الغرب","يُقدِّم التوازن بينهما كضرورة حضارية لا خيانة للموروث","يدعو للانعزال","يرفض الأصالة"],correct:1},
+  {type:"mc",criterion:"نقد وتقييم",q:"ما أبرز ما يُميِّز أسلوب الكاتب في رسم شخصية زايد؟",
+   choices:["الوصف المباشر للمظهر الخارجي","الكشف التدريجي للشخصية عبر الأفعال والتأملات والذاكرة"],correct:1,choices:["الحوار المتكرر","الكشف التدريجي عبر الأفعال والتأملات والذاكرة","الوصف الجسدي","الإخبار المباشر"],correct:1},
+  {type:"mc",criterion:"تقييم نقدي",q:"لماذا اختار الكاتب عنوان «الصقر» رمزاً للرواية دون غيره من الرموز؟",
+   choices:["لأنه طائر شائع في الخليج","لأن الصقر يجمع بين الحرية والصيد والأصالة والشموخ مما يُجسِّد روح الشخصية الرئيسة"],correct:1,choices:["لأن القصة عن الصيد فقط","لأن الصقر يجمع الحرية والأصالة والشموخ مما يُجسِّد روح زايد","لأنه ترجمة للكلمة الإنجليزية","لأنه أسهل"],correct:1},
+],
+
+"3-2": [
+  {type:"mc",criterion:"نقد أدبي",q:"ما الفرق بين السيرة الذاتية والرواية السيرية كما تتجلى في «الصقر»؟",
+   choices:["لا فرق بينهما","في الرواية السيرية يُوظَّف الخيال الفني لتعميق الحقيقة التاريخية وإضافة البُعد الجمالي"],correct:1,choices:["السيرة أطول","الرواية السيرية تُوظِّف الخيال لتعميق الحقيقة وإضافة البُعد الجمالي","السيرة أجمل","لا فرق"],correct:1},
+  {type:"tf",criterion:"تفكير ناقد",q:"يُعبِّر الكاتب عن نقد ضمني للحضارة الغربية من خلال مقارنة زايد للقصر البريطاني بأوجه النقص في بلاده.",correct:true},
+  {type:"mc",criterion:"معنى كلمة",q:"ما الفرق الدلالي بين «الملكوت» و«المُلك» في قول: «أيُّ ملك يمكنه اقتلاع جذوره من هذا الملكوت»؟",
+   choices:["مترادفان تماماً","الملك: السلطة الدنيوية؛ الملكوت: السلطة العليا والوجود الكوني الأشمل"],correct:1,choices:["الملكوت أصغر","الملك دنيوي والملكوت كوني روحي","الملكوت ملك الملوك","لا فرق"],correct:1},
+  {type:"mc",criterion:"نقد أدبي",q:"كيف يُسهم تعدد الأزمنة (2004-1950-1926...) في بناء الرؤية الزمنية للرواية؟",
+   choices:["يُسبِّب الإرباك فقط","يُجسِّد مفهوم أن الهوية نتاج تراكمي لطبقات التاريخ والذاكرة"],correct:1,choices:["يُقلِّل من القيمة","يُجسِّد أن الهوية نتاج تراكمي لطبقات التاريخ والذاكرة","يُطيل الرواية فقط","لا وظيفة له"],correct:1},
+  {type:"mc",criterion:"تفكير ناقد",q:"هل يمكن وصف زايد في الرواية بالبطل الإشكالي؟ ولماذا؟",
+   choices:["لا لأنه كامل","نعم لأنه يعيش تناقضات حقيقية بين الأصالة والتغيير وبين الذاتي والجماعي"],correct:1,choices:["لا لأنه حاكم","نعم لأنه يعيش تناقضات حقيقية ويتخذ قرارات مؤلمة","لا لأنه بطل قومي","نعم لأنه ضعيف"],correct:1},
+  {type:"mc",criterion:"دلالة عميقة",q:"ما الدلالة العميقة لوصف الصحراء بأنها «بيئة مَهولة لا تساهل مع أي ضعف»؟",
+   choices:["ذم الصحراء","إثبات أن البيئة القاسية تصنع شخصيات استثنائية وتُكسِب صلابة نفسية"],correct:1,choices:["الخوف من الصحراء","إثبات أن البيئة القاسية تصنع شخصيات استثنائية قادرة على البقاء","الدعوة لتجنبها","لا دلالة عميقة"],correct:1},
+  {type:"mc",criterion:"نقد وتقييم",q:"ما القيمة الحضارية التي تُقدِّمها رواية الصقر للقارئ العربي المعاصر؟",
+   choices:["الترفيه فقط","تُرسِّخ الهوية الخليجية وتُجسِّد القيم العربية الأصيلة في مواجهة التحديات"],correct:1,choices:["حفظ التاريخ فقط","ترسيخ الهوية وتجسيد القيم العربية في مواجهة تحديات الحداثة","النقد السياسي","لا قيمة حضارية"],correct:1},
+  {type:"mc",criterion:"تقييم نقدي",q:"ما أثر استخدام ضمير المتكلم «أنا» في سرد الرواية؟",
+   choices:["يُضعِف المصداقية","يُعزِّز التوحد العاطفي بين القارئ والراوي ويمنح الأحداث حضوراً إنسانياً مباشراً"],correct:1,choices:["يُحدِّد منظوراً واحداً","يُعزِّز التوحد العاطفي ويمنح الأحداث حضوراً إنسانياً مباشراً","يُعقِّد الفهم","لا أثر"],correct:1},
+  {type:"mc",criterion:"نقد أدبي",q:"كيف يُمثِّل «الصقر» نموذجاً للرواية ما بعد الكولونيالية في الأدب الخليجي؟",
+   choices:["يُمجِّد الاستعمار","يكشف تعقيدات العلاقة مع الغرب ويُعيد بناء الهوية من منظور ذاتي مستقل"],correct:1,choices:["يُهاجم الغرب","يكشف تعقيدات العلاقة مع الغرب ويُعيد بناء الهوية من منظور مستقل","يقبل الاستعمار","لا صلة له بالموضوع"],correct:1},
+  {type:"mc",criterion:"تقييم شامل",q:"ما الإضافة الجوهرية التي تُقدِّمها رواية الصقر لمسيرة الرواية الإماراتية؟",
+   choices:["أسلوبها البسيط","توليفها بين التوثيق التاريخي والفن الروائي بما يُصوِّر إنسانية الشخصية الوطنية"],correct:1,choices:["قِصَرها","توليفها بين التوثيق التاريخي والفن الروائي وتصوير إنسانية الشخصية الوطنية","كثرة شخصياتها","لغتها البسيطة"],correct:1},
+],
+
+// ─── LEVEL 4: أصحاب همم (تبسيط وتمكين، 3 بدائل) ─────
+"4-1": [
+  {type:"mc3",criterion:"فهم عام",q:"من بطل رواية الصقر؟",emoji:"👤",
+   choices:["شخبوط","زايد","فريد"],correct:1},
+  {type:"tf",criterion:"فهم مباشر",q:"الرواية عن حياة زايد بن سلطان آل نهيان.",emoji:"📖",correct:true},
+  {type:"mc3",criterion:"معنى كلمة",q:"ما معنى كلمة «وطن»؟",emoji:"🏠",
+   choices:["البلد الذي يعيش فيه الإنسان","الحيوان الذي يُصاد","نوع من الطعام"],correct:0},
+  {type:"mc3",criterion:"فهم عام",q:"أين يعيش زايد وقبيلته في الرواية؟",emoji:"🏜️",
+   choices:["في المدينة الكبيرة","في الصحراء وواحة العين","في البحر"],correct:1},
+  {type:"mc3",criterion:"فهم عام",q:"ما الطائر الذي يُصاد به في القصة ويُعطي اسمه للرواية؟",emoji:"🦅",
+   choices:["الحمامة","الصقر","الغراب"],correct:1},
+  {type:"mc3",criterion:"فهم عام",q:"كم عمر زايد في بداية القصة تقريباً؟",emoji:"👴",
+   choices:["خمسون عاماً","ستة وثمانون عاماً","عشرون عاماً"],correct:1},
+  {type:"mc3",criterion:"فهم عام",q:"ما اسم أم زايد في القصة؟",emoji:"👩",
+   choices:["سلامة","فاطمة","مريم"],correct:0},
+  {type:"tf",criterion:"فهم مباشر",q:"كان زايد يُوزِّع الهدايا على الفقراء في قريته.",emoji:"🎁",correct:true},
+  {type:"mc3",criterion:"فهم عام",q:"إلى أين سافر زايد في الفصل السابع؟",emoji:"✈️",
+   choices:["إلى باريس","إلى لندن","إلى القاهرة"],correct:1},
+  {type:"mc3",criterion:"دلالة بسيطة",q:"لماذا لم يشعر زايد بالدفء في فندق لندن الفاخر؟",emoji:"❄️",
+   choices:["لأن التدفئة كانت مكسورة","لأن برد الغربة في قلبه أشد من برد الجو","لأنه نسي معطفه"],correct:1},
+],
+
+"4-2": [
+  {type:"mc3",criterion:"فهم عام",q:"ما القبيلة التي ينتمي إليها زايد؟",emoji:"🏕️",
+   choices:["قريش","بني ياس","قحطان"],correct:1},
+  {type:"tf",criterion:"فهم مباشر",q:"كان البرتغاليون أول من جاء إلى منطقة الخليج من الغرب.",emoji:"⛵",correct:true},
+  {type:"mc3",criterion:"معنى كلمة",q:"ما معنى «الذكريات»؟",emoji:"💭",
+   choices:["أشياء نتذكرها من الماضي","أشياء نشتريها","أشياء نأكلها"],correct:0},
+  {type:"mc3",criterion:"فهم عام",q:"كيف كانت الأسرة تجمع الماء في الصحراء؟",emoji:"💧",
+   choices:["من المطر فقط","بحفر الأفلاج (قنوات تحت الأرض)","بشراء المياه"],correct:1},
+  {type:"mc3",criterion:"فهم عام",q:"ما الذي كان يصيده الناس من البحر في القصة؟",emoji:"🐚",
+   choices:["السمك فقط","اللؤلؤ","التمر"],correct:1},
+  {type:"mc3",criterion:"فهم عام",q:"ما اسم زوجة زايد في الرواية؟",emoji:"👰",
+   choices:["سلامة","فاطمة","مريم"],correct:1},
+  {type:"tf",criterion:"فهم مباشر",q:"كان زايد يُحب أن يعيش حياة بسيطة في بلده بدلاً من الثروة في الخارج.",emoji:"🌴",correct:true},
+  {type:"mc3",criterion:"فهم عام",q:"كم عدد غرف قصر الملك في لندن الذي زاره زايد؟",emoji:"🏰",
+   choices:["500 غرفة","775 غرفة","1000 غرفة"],correct:1},
+  {type:"mc3",criterion:"دلالة بسيطة",q:"لماذا كانت أم زايد تطلب من أبنائها ألا يقتتلوا؟",emoji:"🕊️",
+   choices:["خوفاً على حياتهم وحفاظاً على الأسرة","لأن القتال ممنوع بالقانون","لأنهم صغار"],correct:0},
+  {type:"mc3",criterion:"فهم عام",q:"ما الرياضة المفضلة عند زايد التي يمارسها في الصحراء؟",emoji:"🦅",
+   choices:["صيد الصقور (البزّ)","كرة القدم","السباحة"],correct:0},
+],
+
+}; // end QUESTIONS
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+let state = {
+  level:0, drill:0, currentQ:0, answers:[],
+  timer:null, timeLeft:0, totalTime:0, startTime:0,
+  scores: JSON.parse(localStorage.getItem('falconScores')||'{}'),
+  sessions: JSON.parse(localStorage.getItem('falconSessions')||'[]'),
+};
+
+// ════════════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ════════════════════════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='page-levels') refreshLevels();
+  if(id==='page-dashboard') refreshDashboard();
+}
+
+// ════════════════════════════════════════════════════════════
+// LEVEL UNLOCK LOGIC
+// ════════════════════════════════════════════════════════════
+function getBestScore(level,drill){
+  const key=`${level}-${drill}`;
+  const scores=state.scores[key]||[];
+  return scores.length ? Math.max(...scores) : -1;
+}
+function hasPassed(level,drill){return getBestScore(level,drill)>=5;}
+function isLevelUnlocked(level){
+  if(level===1||level===4) return true;
+  if(level===2) return hasPassed(1,1)||hasPassed(1,2);
+  if(level===3) return hasPassed(2,1)||hasPassed(2,2);
+  return false;
+}
+
+function refreshLevels(){
+  [1,2,3,4].forEach(level=>{
+    const card=document.getElementById(`card-${level}`);
+    if(isLevelUnlocked(level)) card.classList.remove('locked');
+    else card.classList.add('locked');
+    [1,2].forEach(drill=>{
+      const btn=document.getElementById(`drill-btn-${level}-${drill}`);
+      if(!btn) return;
+      let canAccess=false;
+      if(level===1&&drill===1) canAccess=true;
+      else if(level===1&&drill===2) canAccess=true;
+      else if(level===4) canAccess=true;
+      else if(isLevelUnlocked(level)) canAccess=true;
+      if(canAccess) btn.removeAttribute('disabled');
+      else btn.setAttribute('disabled','');
+      if(hasPassed(level,drill)) btn.classList.add('done');
+      renderScoreBadges(level,drill);
+    });
+  });
+}
+
+function renderScoreBadges(level,drill){
+  const el=document.getElementById(`scores-${level}-${drill}`);
+  if(!el) return;
+  const key=`${level}-${drill}`;
+  const scores=state.scores[key]||[];
+  el.innerHTML=scores.map(s=>`
+    <div class="score-badge">
+      <svg viewBox="0 0 48 48">
+        <path d="M24 4 C24 4, 44 12, 44 28 C44 38, 35 44, 24 44 C13 44, 4 38, 4 28 C4 12, 24 4, 24 4 Z"
+          fill="none" stroke="#c0392b" stroke-width="2.5"
+          stroke-dasharray="${s>5?'2,0':'4,3'}"
+          stroke-linecap="round"
+          transform="rotate(${Math.random()*10-5} 24 24)"/>
+      </svg>
+      <div class="score-text">${s}<br>─<br>10</div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// START DRILL
+// ════════════════════════════════════════════════════════════
+function startDrill(level,drill){
+  if(!isLevelUnlocked(level)&&level!==4){alert('أكمل المستوى السابق أولاً!');return;}
+  const name=document.getElementById('student-name').value.trim();
+  if(!name){alert('يرجى إدخال اسمك أولاً في حقل الاسم.');document.getElementById('student-name').focus();return;}
+  state.level=level; state.drill=drill;
+  state.currentQ=0; state.answers=[];
+  state.startTime=Date.now();
+  showPage('page-quiz');
+  renderQuestion();
+}
+
+// ════════════════════════════════════════════════════════════
+// TIMER
+// ════════════════════════════════════════════════════════════
+function startTimer(){
+  clearInterval(state.timer);
+  const isHemem=state.level===4;
+  state.timeLeft=isHemem?90:30;
+  state.totalTime=state.timeLeft;
+  updateTimerUI();
+  state.timer=setInterval(()=>{
+    state.timeLeft--;
+    updateTimerUI();
+    if(state.timeLeft<=0){clearInterval(state.timer);autoAnswer();}
+  },1000);
+}
+function updateTimerUI(){
+  const t=document.getElementById('timer-text');
+  const ring=document.getElementById('timer-ring');
+  const circle=document.getElementById('timer-circle');
+  const r=26, circumference=2*Math.PI*r;
+  const fraction=state.timeLeft/state.totalTime;
+  circle.style.strokeDashoffset=circumference*(1-fraction);
+  circle.style.strokeDasharray=circumference;
+  t.textContent=state.timeLeft;
+  if(state.timeLeft<=8){ring.classList.add('urgent');}
+  else ring.classList.remove('urgent');
+}
+function autoAnswer(){
+  // mark unanswered as skipped (-1)
+  if(state.answers[state.currentQ]===undefined) state.answers[state.currentQ]=-1;
+  showFeedback();
+  setTimeout(()=>{
+    if(state.currentQ<9) nextQuestion();
+    else submitQuiz();
+  },1200);
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER QUESTION
+// ════════════════════════════════════════════════════════════
+function renderQuestion(){
+  const qs=QUESTIONS[`${state.level}-${state.drill}`];
+  const q=qs[state.currentQ];
+  const total=qs.length;
+  document.getElementById('quiz-meta').textContent=
+    `المستوى ${getLevelName(state.level)} | التدريب ${state.drill===1?'الأول':'الثاني'}`;
+  document.getElementById('progress-bar').style.width=`${(state.currentQ/total)*100}%`;
+  document.getElementById('q-counter').textContent=`سؤال ${state.currentQ+1} من ${total}`;
+  document.getElementById('btn-prev').disabled=state.currentQ===0;
+
+  let html=`
+    <div class="question-card">
+      <div class="q-criterion">${q.criterion}</div>
+      <div class="q-number">السؤال ${state.currentQ+1}</div>
+  `;
+  if(q.emoji) html+=`<div style="font-size:48px;text-align:center;margin-bottom:12px;">${q.emoji}</div>`;
+  html+=`<div class="q-text">${q.q}</div>`;
+
+  const answered=state.answers[state.currentQ]!==undefined;
+  const userAns=state.answers[state.currentQ];
+
+  if(q.type==='tf'){
+    html+=`<div class="true-false">
+      <button class="tf-btn tf-true ${answered?(q.correct===true?(userAns===1?'correct':''):(userAns===1?'wrong':'')):''} ${userAns===1?'selected':''}" onclick="selectAnswer(1)">✅ صح</button>
+      <button class="tf-btn tf-false ${answered?(q.correct===false?(userAns===0?'correct':''):(userAns===0?'wrong':'')):''} ${userAns===0?'selected':''}" onclick="selectAnswer(0)">❌ خطأ</button>
+    </div>`;
+  } else {
+    const labels=['أ','ب','ج','د'];
+    html+=`<div class="choices">`;
+    q.choices.forEach((ch,i)=>{
+      let cls='choice-btn';
+      if(answered){
+        if(i===q.correct) cls+=' correct';
+        else if(i===userAns) cls+=' wrong';
+      } else if(i===userAns) cls+=' selected';
+      html+=`<button class="${cls}" onclick="selectAnswer(${i})" ${answered?'disabled':''}>
+        <div class="choice-label">${labels[i]}</div>
+        <span>${ch}</span>
+      </button>`;
+    });
+    html+=`</div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('question-area').innerHTML=html;
+  startTimer();
+}
+
+function selectAnswer(idx){
+  if(state.answers[state.currentQ]!==undefined) return;
+  state.answers[state.currentQ]=idx;
+  clearInterval(state.timer);
+  showFeedback();
+}
+
+function showFeedback(){
+  const qs=QUESTIONS[`${state.level}-${state.drill}`];
+  const q=qs[state.currentQ];
+  const userAns=state.answers[state.currentQ];
+  // Re-render with classes applied
+  renderQuestion();
+}
+
+function prevQuestion(){
+  if(state.currentQ>0){state.currentQ--;renderQuestion();}
+}
+function nextQuestion(){
+  const qs=QUESTIONS[`${state.level}-${state.drill}`];
+  if(state.currentQ<qs.length-1){state.currentQ++;renderQuestion();}
+  else submitQuiz();
+}
+function exitQuiz(){
+  if(!confirm('هل تريد الخروج؟ ستُحسَب درجتك على الأسئلة المجاب عنها.')) return;
+  clearInterval(state.timer);
+  submitQuiz();
+}
+
+// ════════════════════════════════════════════════════════════
+// GOOGLE SHEETS INTEGRATION
+// ألصق رابط Web App هنا بعد نشر Apps Script
+// ════════════════════════════════════════════════════════════
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwPRgHXC15iwpuToVQ_9rgEtRzS8CVmTBmiRx7JZL7eKNFHuUY_3vUsB6ahBzLd05jx/exec";
+
+function sendToSheets(session){
+  if(!SHEETS_URL || SHEETS_URL.includes("YOUR_GOOGLE")) return;
+  const perf = session.score>=8?'ممتاز':session.score>=6?'جيد':session.score>=5?'مقبول':'يحتاج دعماً';
+  const min  = Math.floor(session.elapsed/60);
+  const sec  = String(session.elapsed%60).padStart(2,'0');
+  // استخدام JSONP لتجاوز قيود CORS مع Google Apps Script
+  const params = new URLSearchParams({
+    date       : new Date().toLocaleDateString('ar-SA'),
+    time       : new Date().toLocaleTimeString('ar-SA'),
+    name       : session.name,
+    school     : session.school,
+    level      : session.level,
+    drill      : String(session.drill),
+    score      : session.score + "/10",
+    elapsed    : min+":"+sec,
+    performance: perf
+  });
+  const img = new Image();
+  img.src = SHEETS_URL + "?" + params.toString();
+}
+
+// ════════════════════════════════════════════════════════════
+// SUBMIT & RESULTS
+// ════════════════════════════════════════════════════════════
+function submitQuiz(){
+  clearInterval(state.timer);
+  const qs=QUESTIONS[`${state.level}-${state.drill}`];
+  let score=0;
+  state.answers.forEach((ans,i)=>{
+    if(ans===undefined||ans===-1) return;
+    const q=qs[i];
+    if(q.type==='tf'){if((ans===1)===q.correct) score++;}
+    else{if(ans===q.correct) score++;}
+  });
+
+  const key=`${state.level}-${state.drill}`;
+  if(!state.scores[key]) state.scores[key]=[];
+  state.scores[key].push(score);
+  localStorage.setItem('falconScores',JSON.stringify(state.scores));
+
+  const elapsed=Math.round((Date.now()-state.startTime)/1000);
+  const session={
+    name  : document.getElementById('student-name').value.trim()||'—',
+    school: document.getElementById('student-school').value.trim()||'—',
+    level : getLevelName(state.level), drill:state.drill,
+    score, elapsed, date:new Date().toLocaleDateString('ar-SA')
+  };
+  state.sessions.push(session);
+  localStorage.setItem('falconSessions',JSON.stringify(state.sessions));
+
+  sendToSheets(session);  // ★ أرسل لـ Google Sheets
+
+  showResults(score,elapsed);
+}
+
+function showResults(score,elapsed){
+  showPage('page-result');
+  document.getElementById('result-title').textContent=
+    `${getLevelName(state.level)} | التدريب ${state.drill===1?'الأول':'الثاني'}`;
+  const scoreEl=document.getElementById('result-score');
+  scoreEl.textContent=score;
+  scoreEl.style.color=score>=7?'#16a34a':score>=5?'var(--gold)':'var(--red)';
+
+  const analysis=getAnalysis(score);
+  document.getElementById('result-analysis').innerHTML=
+    `<strong>${analysis.emoji} ${analysis.title}</strong><br>${analysis.text}`;
+  document.getElementById('ai-analysis').innerHTML=generateAIAnalysis(score,state.level);
+}
+
+function getAnalysis(s){
+  if(s===10) return {emoji:'🏆',title:'ممتاز جداً (10/10)',text:'تحليلك متكامل؛ واصل التعمق وادعم إجابتك بأدلة أدق.'};
+  if(s===9)  return {emoji:'🔹',title:'رائع (9/10)',text:'تحليلك قوي؛ راجع التفاصيل وأكمل الجوانب الناقصة.'};
+  if(s===8)  return {emoji:'🔹',title:'جيد جداً (8/10)',text:'فهمك جيد؛ عمّق تفسير الدلالات ووسّع التحليل.'};
+  if(s===7)  return {emoji:'🔹',title:'جيد (7/10)',text:'فهمك أساسي؛ اربط الأحداث وحلّل الشخصيات بدقة أكبر.'};
+  if(s===6)  return {emoji:'🔹',title:'مقبول (6/10)',text:'فهمك جزئي؛ أعد قراءة النص وحدّد الأفكار الرئيسة.'};
+  if(s===5)  return {emoji:'🔹',title:'دون المتوسط (5/10)',text:'فهمك محدود؛ فسّر المفردات واربطها بسياق النص.'};
+  return {emoji:'🔸',title:'يحتاج مراجعة (أقل من 5)',text:'لديك قصور في الفهم؛ اقرأ النص بعمق، افهم المفردات، ثم ارجع للتحليل خطوةً خطوة.'};
+}
+
+function generateAIAnalysis(score,level){
+  const names=['','المبتدئ','المتطور','المتميز','أصحاب الهمم'];
+  const advice=score>=8
+    ? `أظهر الطالب إتقاناً ملحوظاً في مستوى ${names[level]}. يُوصى بالانتقال للمستوى الأعلى لمزيد من التعمق.`
+    : score>=5
+    ? `يُظهر الطالب فهماً أساسياً في مستوى ${names[level]}. يُنصح بمراجعة الفصول ذات العلاقة ثم إعادة المحاولة.`
+    : `يحتاج الطالب إلى دعم إضافي في مستوى ${names[level]}. يُقترح إعادة قراءة الفصول الأولى والاستعانة بالمعلم.`;
+  return `<em>${advice}</em>`;
+}
+
+function retryDrill(){startDrill(state.level,state.drill);}
+function getLevelName(l){return ['','مبتدئ','متطور','متميز','أصحاب همم'][l]||'';}
+
+// ════════════════════════════════════════════════════════════
+// DASHBOARD + CSV EXPORT
+// ════════════════════════════════════════════════════════════
+function refreshDashboard(){
+  const body=document.getElementById('dash-body');
+  const nd=document.getElementById('no-data');
+  if(!state.sessions.length){body.innerHTML='';nd.style.display='';return;}
+  nd.style.display='none';
+  body.innerHTML=state.sessions.map(s=>{
+    const perf=s.score>=8?'ممتاز':s.score>=6?'جيد':s.score>=5?'مقبول':'يحتاج دعماً';
+    const min=Math.floor(s.elapsed/60),sec=s.elapsed%60;
+    return `<tr>
+      <td>${s.name}</td><td>${s.school}</td>
+      <td>${s.level}</td><td>${s.drill}</td>
+      <td style="color:${s.score>=5?'#16a34a':'#c0392b'};font-weight:700;">${s.score}/10</td>
+      <td>${min}:${String(sec).padStart(2,'0')}</td>
+      <td>${s.date}</td><td>${perf}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportCSV(){
+  if(!state.sessions.length){alert('لا توجد بيانات للتصدير.');return;}
+  const headers='الاسم,المدرسة,المستوى,التدريب,الدرجة,الوقت المستغرق,التاريخ,الأداء';
+  const rows=state.sessions.map(s=>{
+    const perf=s.score>=8?'ممتاز':s.score>=6?'جيد':s.score>=5?'مقبول':'يحتاج دعماً';
+    const min=Math.floor(s.elapsed/60),sec=String(s.elapsed%60).padStart(2,'0');
+    return [s.name,s.school,s.level,s.drill,s.score+'/10',min+':'+sec,s.date,perf].join(',');
+  });
+  const csv='\uFEFF'+headers+'\n'+rows.join('\n'); // BOM للعربية في Excel
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='بيانات_منصة_الصقر_'+ new Date().toLocaleDateString('ar-SA').replace(/\//g,'-')+'.csv';
+  a.click();
+}
+
+function clearAllData(){
+  if(!confirm('هل تريد حذف جميع البيانات المحفوظة؟ لا يمكن التراجع.')) return;
+  localStorage.removeItem('falconScores');
+  localStorage.removeItem('falconSessions');
+  state.scores={}; state.sessions=[];
+  refreshDashboard();
+  refreshLevels();
+  alert('تم حذف جميع البيانات.');
+}
+
+// ════════════════════════════════════════════════════════════
+// SCREENSHOT
+// ════════════════════════════════════════════════════════════
+async function takeScreenshot(){
+  alert('لالتقاط لقطة شاشة:\n• هاتف: اضغط زر التشغيل + خفض الصوت معاً\n• كمبيوتر: اضغط Print Screen أو Win+Shift+S');
+}
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+refreshLevels();
+</script>
+</body>
+</html>
+HTMLEOF
